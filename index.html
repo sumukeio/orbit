@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PROJECT ORBIT // 星轨共振站</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: { void: "#08080C" },
+            fontFamily: { mono: ["IBM Plex Mono", "ui-monospace", "monospace"] },
+          },
+        },
+      };
+    </script>
+    <link rel="stylesheet" href="css/orbit.css" />
+  </head>
+  <body class="bg-void font-mono">
+    <canvas id="c"></canvas>
+    <div class="vignette"></div>
+    <div class="tick tick-tl"></div>
+    <div class="tick tick-tr"></div>
+    <div class="tick tick-bl"></div>
+    <div class="tick tick-br"></div>
+
+    <div class="hud">
+      <div class="bar bar-top">
+        <div>
+          <div class="title">Project Orbit</div>
+          <div class="mark mt-1">星轨共振站 / inner-net</div>
+        </div>
+        <div class="actions">
+          <button class="btn" id="btn-weave">编织星图</button>
+          <button class="btn" id="btn-finish-compose" hidden disabled>完成放置</button>
+          <button class="btn" id="btn-orbit">星轨对接</button>
+          <button class="btn btn-ghost" id="btn-reverse">流星逆流</button>
+          <button class="btn btn-ghost" id="btn-vault">我的黑匣子</button>
+        </div>
+      </div>
+      <div class="hint" id="hint"></div>
+      <div class="cipher-bar" id="cipher-bar">
+        <input id="cipher-input" type="password" placeholder="暗号" autocomplete="off" />
+        <button class="btn" id="btn-cipher">展开星图</button>
+        <span class="err" id="cipher-err"></span>
+      </div>
+      <div class="bar bar-bot">
+        <span class="status-chip" id="status">SYS.READY</span>
+        <span class="status-chip" id="clock"></span>
+      </div>
+    </div>
+
+    <aside class="vault" id="vault">
+      <h3>Session Vault</h3>
+      <ul id="vault-list"></ul>
+    </aside>
+
+    <div class="overlay" id="overlay-card">
+      <div class="card">
+        <h2 id="card-title">BLACKBOX</h2>
+        <p class="card-meta" id="card-meta"></p>
+        <p class="type-body" id="card-body"></p>
+        <div id="card-edit" class="card-edit" hidden>
+          <label for="card-tag">TAG</label>
+          <input id="card-tag" type="text" maxlength="24" autocomplete="off" />
+          <label for="card-text">LOG</label>
+          <textarea id="card-text" rows="4" maxlength="280" placeholder="编辑黑匣子文案"></textarea>
+          <p class="err" id="card-err"></p>
+        </div>
+        <div class="card-actions">
+          <button class="btn" id="btn-card-edit">编辑文案</button>
+          <button class="btn" id="btn-card-save" hidden>保存</button>
+          <button class="btn btn-ghost" id="btn-card-cancel" hidden>取消</button>
+          <button class="btn" id="btn-card-toss">回掷太空</button>
+          <button class="btn" id="btn-card-keep">放入我的黑匣子</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlay-weave">
+      <div class="card">
+        <h2>Encrypt Payload</h2>
+        <label>寄语</label>
+        <textarea id="weave-msg" placeholder="写入一段只给对端的话"></textarea>
+        <label>解锁暗号</label>
+        <input id="weave-pass" type="password" placeholder="另行告知收信人" autocomplete="off" />
+        <p class="err" id="weave-err"></p>
+        <p id="weave-url" class="break-all text-[10px] leading-relaxed text-white/40"></p>
+        <div class="card-actions">
+          <button class="btn" id="btn-weave-go">加密并复制链接</button>
+          <button class="btn btn-ghost" id="btn-weave-close">关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlay-report">
+      <div class="card report">
+        <div class="meta" id="report-meta">ORBIT REPORT</div>
+        <h2>并网完成</h2>
+        <p class="type-body" id="report-body"></p>
+        <div class="card-actions">
+          <button class="btn" id="btn-report-copy">复制战报</button>
+          <button class="btn" id="btn-report-shot">导出截图</button>
+          <button class="btn btn-ghost" id="btn-report-close">关闭</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+    <script src="js/crypto.js"></script>
+    <script src="js/engine.js"></script>
+    <script src="js/boxes.js"></script>
+    <script src="js/starmap.js"></script>
+    <script src="js/orbit.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>

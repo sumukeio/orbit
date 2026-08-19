@@ -1,0 +1,23 @@
+# Project Orbit - LAN HTTPS
+# Prefer: powershell -File scripts/start-caddy.ps1
+# Fallback (if ERR_SSL_PROTOCOL_ERROR): python scripts/start-https.py
+
+{
+	servers {
+		protocols h1 h2
+	}
+}
+
+https://127.0.0.1:8765, https://localhost:8765, https://:8765 {
+	root * .
+	file_server
+	encode gzip
+
+	tls ./certs/cert.pem ./certs/key.pem
+
+	header {
+		-Server
+		X-Content-Type-Options nosniff
+		Referrer-Policy strict-origin-when-cross-origin
+	}
+}
